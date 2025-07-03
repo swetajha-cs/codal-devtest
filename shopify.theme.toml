@@ -1,0 +1,3 @@
+[environments.dev]
+store = "codal-devtest.myshopify.com"
+password = "shptka_cb0ed4c910fa268b206878253b344152"
