@@ -1,0 +1,33 @@
+<div id="sticky-pdp-header" class="sticky-pdp-header">
+  <div class="sticky-pdp-container  page-width">
+    <!-- Breadcrumbs -->
+    {% render 'breadcrumbs' %}
+
+    <!-- Product Info -->
+    <div class="sticky-product-info">
+      <!-- Add to Cart Button -->
+      <div class="sticky-add-to-cart product-form__buttons">
+        <div class="sticky-price-wrapper">
+          {% if product.compare_at_price > product.price %}
+            <span class="sticky-price-compare">{{ product.compare_at_price | money }}</span>
+          {% endif %}
+          <span class="sticky-price">{{ product.price | money }}</span>
+        </div>
+        <button
+          type="button"
+          class="btn sticky-cart-btn product-form__submit"
+          onclick="scrollToProductForm()"
+          {% unless product.available %}
+            disabled
+          {% endunless %}
+        >
+          {% if product.available %}
+            {{ 'products.product.add_to_cart' | t }}
+          {% else %}
+            {{ 'products.product.sold_out' | t }}
+          {% endif %}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

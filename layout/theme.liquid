@@ -285,6 +285,25 @@
                 font-size: 1.6rem;
               }
             }
+
+      .header__search-mobile,
+      .header__search-desktop {
+        display: none;
+      }
+
+      /* Show mobile version only for screen < 989px */
+      @media screen and (max-width: 989px) {
+        .header__search-mobile {
+          display: block;
+        }
+      }
+
+      /* Show desktop version for screen ≥ 750px */
+      @media screen and (min-width: 990px) {
+        .header__search-desktop {
+          display: block;
+        }
+      }
     {% endstyle %}
 
     {{ 'base.css' | asset_url | stylesheet_tag }}
