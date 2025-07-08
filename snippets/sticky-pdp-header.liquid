@@ -16,7 +16,6 @@
         <button
           type="button"
           class="btn sticky-cart-btn product-form__submit"
-          onclick="scrollToProductForm()"
           {% unless product.available %}
             disabled
           {% endunless %}
@@ -31,3 +30,20 @@
     </div>
   </div>
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const stickyButton = document.querySelector('.sticky-cart-btn');
+
+    // Get the FIRST .product-form__submit button that is NOT the sticky one
+    const mainSubmitButton = Array.from(document.querySelectorAll('.product-form__submit')).find(
+      (btn) => !btn.classList.contains('sticky-cart-btn')
+    );
+
+    if (stickyButton && mainSubmitButton) {
+      stickyButton.addEventListener('click', function () {
+        mainSubmitButton.click();
+      });
+    }
+  });
+</script>

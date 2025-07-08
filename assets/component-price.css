@@ -45,7 +45,10 @@
 
 @media screen and (min-width: 750px) {
   .price--large {
-    font-size: 1.8rem;
+    font-size: 3.2rem;
+    font-family: Eurostile Demi;
+    font-weight: 500;
+    color: #006747;
   }
 }
 

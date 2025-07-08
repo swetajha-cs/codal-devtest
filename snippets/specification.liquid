@@ -1,0 +1,23 @@
+{% if product.metafields.specification %}
+  {% assign specs = product.metafields.specification %}
+
+  <div class="product-specifications">
+    <table class="spec-table" style="width: 100%; border-collapse: collapse; border: 1px solid #ccc;">
+      <tbody>
+        {% for spec in specs %}
+          <tr
+            class="spec-row"
+            style="background-color: {{ forloop.index0 | modulo: 2 | plus: 1 | times: 100 | divided_by: 100 | prepend: '#' | replace: '#1', '#F8F8F8' | replace: '#0', '#EBEBEB' }};"
+          >
+            <td class="spec-key" style="font-weight: bold; padding: 8px; border: 1px solid #ccc;">
+              {{ spec[0] | replace: '_', ' ' | capitalize }}
+            </td>
+            <td class="spec-value" style="padding: 8px; border: 1px solid #ccc;">
+              {{ spec[1] }}
+            </td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
